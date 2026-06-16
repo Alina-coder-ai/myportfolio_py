@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate CV</title>
+    <style>
+        body{
+            background-color: #1F2937;
+        }
+        .container{
+    width: 600px;
+    margin: auto;
+}
+        input, textarea{
+    width: 400px;
+    height: 40px;
+    font-size: 18px;
+    background-color: white;
+    color: #111827;
+    border: 2px solid #EC4899;
+}
+
+textarea{
+    height: 120px;
+}
+h1{
+    color: #F8FAFC;
+    
+}
+
+label{
+    color: #E5E7EB;
+}
+    </style>
+</head>
+<body>
+   <div class="container">
+    <h1>Enter Your Details</h1>
+    <form action="/submit" method="POST">
+        <label>Name</label><br>
+        <input type="text" name="name"><br><br>
+
+        <label>Email</label><br>
+        <input type="email" name="email"><br><br>
+
+        <label>Phone</label><br>
+        <input type="text" name="phone"><br><br>
+
+        <label>Career Goal</label><br>
+        <textarea name="goal" rows="4"></textarea><br><br>
+
+        <label>Skills (one per line)</label><br>
+        <textarea name="skills" rows="4"></textarea><br><br>
+
+        <label>Projects (one per line)</label><br>
+        <textarea name="projects" rows="4"></textarea><br><br>
+
+        <label>Education (one per line)</label><br>
+        <textarea name="education" rows="4"></textarea><br><br>
+
+        <button type="submit">Generate CV</button>
+    </form>
+    </div>
+</body>
+</html>

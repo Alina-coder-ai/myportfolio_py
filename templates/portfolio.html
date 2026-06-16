@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your CV</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #031a3cdd;
+            margin: 0;
+            padding: 12px;
+            color: #222;
+        }
+        .cv-container {
+            width: min(100%, 980px);
+            margin: 12px auto;
+            padding: 22px 28px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .name-section h1 {
+            margin: 0;
+            font-size: 30px;
+            letter-spacing: -0.4px;
+        }
+        .name-section p {
+            margin: 8px 0 0;
+            color: #4b4b4b;
+        }
+        .contact {
+            text-align: right;
+            font-size: 14px;
+            color: #4c4c4c;
+            min-width: 210px;
+        }
+        .contact p {
+            margin: 4px 0;
+        }
+        .section {
+            margin-top: 18px;
+        }
+        .section-title {
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #0d3a76;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #d1d7e0;
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+        .section-content p,
+        .section-content li {
+            line-height: 1.55;
+            margin: 6px 0;
+            color: #333;
+        }
+        ul {
+            padding-left: 18px;
+            margin: 6px 0;
+        }
+        li {
+            margin: 4px 0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #0d3a76;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="header">
+            <div class="name-section">
+                <h1>{{ dev.name or "Your Name" }}</h1>
+                <p>{{ dev.goal or "Career goal not provided." }}</p>
+            </div>
+            <div class="contact">
+                <p><strong>Email:</strong> {{ dev.email or "Not provided" }}</p>
+                <p><strong>Phone:</strong> {{ dev.phone or "Not provided" }}</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Career Goal</div>
+            <div class="section-content">
+                <p>{{ dev.goal or "No career goal details added." }}</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Skills</div>
+            <div class="section-content">
+                {% if dev.skills %}
+                    <ul>
+                        {% for skill in dev.skills %}
+                            <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No skills provided.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Projects</div>
+            <div class="section-content">
+                {% if dev.projects %}
+                    <ul>
+                        {% for project in dev.projects %}
+                            <li>{{ project }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No projects provided.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Education</div>
+            <div class="section-content">
+                {% if dev.education %}
+                    <ul>
+                        {% for edu in dev.education %}
+                            <li>{{ edu }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No education details provided.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <a class="back-link" href="/">← Edit details</a>
+    </div>
+</body>
+</html>
